@@ -19,7 +19,7 @@ DATA = ROOT / "app/data"
 TAB = ROOT / "reports/tables"
 
 # Team names shown on Home. Edit this list.
-TEAM = ["Shikhar", "Member 2", "Member 3", "Member 4", "Member 5", "Member 6", "Member 7", "Member 8"]
+TEAM = ["Shikhar Nigam", "Abhinav Karela", "Brij Bhushan Singh", "Sahil Bhagwat", "Kumar Jay", "Avi Agarwal", "Aniket Rai", "Rushik Chavda"]
 
 AMBER, CYAN, RED, GREEN, GREY, WHITE = "#ffb000", "#33d6ff", "#ff4040", "#33dd66", "#8a8a8a", "#e8e8e8"
 BAND_COL = {"red": RED, "amber": AMBER, "green": GREEN, "": GREY}
