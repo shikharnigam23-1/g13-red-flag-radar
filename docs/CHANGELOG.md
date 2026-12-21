@@ -79,3 +79,10 @@ The distress target was changed to leak-free: healthy at t, then distressed in t
 ## 19 Dec 2026, panel v1
 
 Panel built from Prowess (7,320 firms, 126,181 firm-years); 57-case manipulation list compiled; IBBI cases matched (462 firms).
+
+## 21 Dec 2026, RQ5 governance (build thread)
+
+- New Prowess downloads in `data/raw/prowess/governance/`; `src/g13/build_governance.py` builds `data/processed/governance_firm_year.csv`.
+- Early auditor change defined as a new audit firm after less than 5 years with the previous one, because 5-year terms and mandatory rotation (from FY2018) make on-schedule changes routine (FY2018: 54% of firms changed auditor).
+- Missing pledge values with a valid promoter holding are read as 0 from FY2009 (Prowess reports only positive pledges from FY2016). Robustness: training on FY2013–15, where zeros are explicit.
+- `notebooks/03_rq5_governance.ipynb` (generator `make_nb03.py`), tables t5a–t5e, figure f5. Dashboard F7 tab and slide 10 updated.

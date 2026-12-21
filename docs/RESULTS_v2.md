@@ -99,3 +99,17 @@ The India screen flags the same number of firms each year as Altman's distress z
 2. **Recalibrate:** Indian weights lift the Z″ AUC from 0.63 to 0.71 for accounting distress and beat standard benchmarks. They do not improve insolvency prediction, and Beneish cannot be fixed by re-weighting.
 3. **Stability:** The weights shift, with a real break at the GFC and a post-2016 shift that is not caused by Ind AS. But the drift barely changes prediction accuracy.
 4. **Use:** Avoiding India-flagged firms earns a risk-adjusted 1.4% a year, robust in large firms and with harsh delisting. It is weak value-weighted and gone after IBC. The screen gives real warning time before insolvency.
+
+## RQ5 Governance signals (Notebook 3, added 21 Dec 2026)
+
+Data: three Prowess downloads (shareholding pattern with promoter holding and pledging, auditor history, company identity), built into `governance_firm_year.csv` by `src/g13/build_governance.py`. Prowess has no audit-opinion, qualification or going-concern field, so audit qualifications are not covered. Pledge disclosure starts in FY2009; where Prowess reports no pledge value but does report promoter holding, the pledge is read as 0 (FY2016+ reports only positive pledges).
+
+Sample: healthy firms at t, FY2009–2023, 51,150 firm-years with 2,661 distress events; 68% have shareholding data.
+
+- **Raw pattern** [t5a]: distress within 2 years is 5.4% with no pledge, 6.6% (pledge 0–25%), 10.1% (25–50%) and 15.4% (over 50% of promoter shares pledged), nearly 3 times as often. Promoter holding below 25%: 10.4%. Early auditor change: 5.4% (no difference). Big Four auditor: 3.8%.
+- **Out of sample** (train FY2009–15, test FY2018–23, 14,986 rows, 852 events) [t5b]: India Z″ 0.694; + pledging 0.704 (p = 0.004); + promoter holding 0.697 (p = 0.06); + auditor 0.695 (p = 0.75); + all governance 0.707 (p = 0.006); governance alone 0.621.
+- **On insolvency** (66 CIRP cases in the test years) [t5c]: India Z″ 0.63; + pledging 0.68 (p = 0.006).
+- **Coefficients** (all years, year dummies) [t5d]: share pledged, odds ratio 1.25 per s.d. (p < 0.001); promoter holding 0.92 (p = 0.002); Big Four auditor 0.62 (p < 0.001); early auditor change 1.15 (p = 0.12); change in holding, no effect.
+- **Robustness** [t5e]: training on FY2013–15 only (explicit zero pledges) gives a gain of 0.008 (p = 0.10); excluding the FY2018 rotation year from the test, 0.010 (p = 0.05).
+
+**One line:** promoter pledging is the only governance signal that adds warning power beyond the accounts, and the gain is small; auditor changes add nothing.

@@ -1,0 +1,13 @@
+group,firm_years,events,distress rate (2 yrs)
+All healthy firm-years,51150,2661,0.052
+Pledge none,28916,1556,0.0538
+Pledge 0–25%,3183,209,0.0657
+Pledge 25–50%,1381,140,0.1014
+Pledge over 50%,1456,224,0.1538
+Promoter holding below 25%,2885,301,0.1043
+Promoter holding 50% or more,22706,1194,0.0526
+Promoter holding fell by 5pp or more,1615,138,0.0854
+Early auditor change,4342,234,0.0539
+No early auditor change,44742,2316,0.0518
+Big Four auditor,6846,260,0.038
+Other auditor,43501,2356,0.0542

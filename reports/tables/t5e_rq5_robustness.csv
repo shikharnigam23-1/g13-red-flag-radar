@@ -1,0 +1,4 @@
+check,test rows,India Z'' AUC,+ all governance AUC,gain,DeLong p
+"Main: train FY2009–15, test FY2018–23",14986,0.6937,0.7065,0.0128,0.0063
+Train FY2013–15 only (explicit zero pledges),14986,0.6866,0.695,0.0085,0.1007
+Test excludes FY2018 (rotation year),12501,0.6931,0.7033,0.0103,0.0462

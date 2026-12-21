@@ -1,0 +1,7 @@
+model,train rows,test rows,test events,test AUC,AUC gain vs India Z'',DeLong p
+India Z'' (4 ratios),15428,14986,852,0.6937,0.0,
++ pledge,15428,14986,852,0.704,0.0103,0.0044
++ promoter holding,15428,14986,852,0.6966,0.0029,0.0599
++ auditor,15428,14986,852,0.6946,0.0009,0.748
++ all governance,15428,14986,852,0.7065,0.0128,0.0063
+Governance only,15428,14986,852,0.6208,-0.0729,0.0

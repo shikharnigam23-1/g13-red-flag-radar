@@ -240,7 +240,8 @@ with tabs[0]:
                                  "But the drift barely changes prediction accuracy.")
         panel("RQ4 · Use", "Avoiding India-flagged firms earns a four-factor alpha of +1.4% a year (t 2.8, Holm p 0.02). "
                            "The raw gain is small (+0.6%, t 1.1), and the alpha is weak value-weighted and gone after IBC.")
-        panel("RQ5 · Governance", "Coming soon: promoter pledging, promoter holding and auditor changes from Prowess.")
+        panel("RQ5 · Governance", "Promoter pledging adds a little warning power (AUC 0.694 to 0.704 out of sample, p 0.004); "
+                                  "early auditor changes add nothing.")
         panel("Team · Group 13", " · ".join(TEAM))
 
 
@@ -522,11 +523,48 @@ with tabs[5]:
 # ================================================================ F7 GOVERNANCE
 with tabs[6]:
     st.markdown("## Governance signals · RQ5")
-    st.markdown(f'<div class="panel"><div class="panel-title">Status</div>'
-                f'<span class="am" style="font-size:1.3rem;font-weight:800">COMING SOON</span><br>'
-                f'<span class="note">Waiting for the group\'s Prowess governance download.</span></div>', unsafe_allow_html=True)
-    panel("Planned test", "Do governance signals add warning power on top of the India Z″ model? "
-                          "Each signal is added to the RQ2 logit and tested out of sample, as in RQ2.")
-    panel("Signals (from Prowess)", "· Promoter share pledging<br>· Promoter holding and changes in it<br>"
-                                    "· Auditor name and auditor changes / resignations<br>· Auditor qualification, if available")
-    panel("Future work", "Text of auditor reports (tone, going-concern language).")
+    st.markdown('<span class="note">Do Prowess governance signals add warning power on top of the India Z″ model? '
+                'Promoter pledging, promoter holding and its change, early auditor change (new audit firm after less than '
+                '5 years) and a Big Four auditor, all measured at March of year t. Train FY2009–15, test FY2018–23 '
+                '(pledge disclosure starts in 2009). Prowess has no audit-opinion field, so qualifications are not covered.</span>',
+                unsafe_allow_html=True)
+    g5a, g5b, g5c, g5d, g5e = (table("t5a_rq5_distress_by_signal.csv", index_col=0), table("t5b_rq5_out_of_sample.csv", index_col=0),
+                               table("t5c_rq5_ibbi.csv", index_col=0), table("t5d_rq5_coefficients.csv", index_col=0),
+                               table("t5e_rq5_robustness.csv", index_col=0))
+    if g5b is None:
+        panel("Status", '<span class="am" style="font-size:1.3rem;font-weight:800">COMING SOON</span>')
+    else:
+        base, plg, allg = (g5b.loc["India Z'' (4 ratios)", "test AUC"], g5b.loc["+ pledge", "test AUC"],
+                           g5b.loc["+ all governance", "test AUC"])
+        c = st.columns(4)
+        kpi(c[0], "India Z″ + pledging", num(plg, 3), f"vs {num(base, 3)} · DeLong p {g5b.loc['+ pledge', 'DeLong p']:.3f}")
+        kpi(c[1], "+ all governance", num(allg, 3), f"gain {allg - base:+.3f} · p {g5b.loc['+ all governance', 'DeLong p']:.3f}")
+        kpi(c[2], "On insolvency (CIRP)", f"{g5c.loc['India Z\'\' (4 ratios)', 'AUC on CIRP']:.2f} → {g5c.loc['+ pledge', 'AUC on CIRP']:.2f}",
+            f"with pledging · {int(g5c['CIRP events'].iloc[0])} events · p {g5c.loc['+ pledge', 'DeLong p']:.3f}")
+        kpi(c[3], "Auditor change", f"+{g5b.loc['+ auditor', 'AUC gain vs India Z\'\'']:.3f}", f"AUC gain · p {g5b.loc['+ auditor', 'DeLong p']:.2f} · adds nothing")
+        a, b = st.columns([1.1, 1])
+        with a:
+            sel = ["Pledge none", "Pledge 0–25%", "Pledge 25–50%", "Pledge over 50%", "Promoter holding below 25%",
+                   "Early auditor change", "Big Four auditor", "All healthy firm-years"]
+            dd = g5a.loc[sel]
+            fig = go.Figure(go.Bar(y=dd.index, x=dd["distress rate (2 yrs)"], orientation="h",
+                                   marker_color=[GREY, AMBER, AMBER, RED, AMBER, CYAN, GREEN, WHITE],
+                                   text=[f"{v:.1%}" for v in dd["distress rate (2 yrs)"]], textposition="outside",
+                                   customdata=dd.firm_years, hovertemplate="%{y}: %{x:.1%} of %{customdata:,} firm-years<extra></extra>"))
+            fig.update_yaxes(autorange="reversed"); fig.update_xaxes(tickformat=".0%", range=[0, .19])
+            st.plotly_chart(layout(fig, 360, "Distress within 2 years among healthy firms, FY2009–23"), width="stretch")
+        with b:
+            st.markdown("### Out of sample (FY2018–23)")
+            st.dataframe(g5b.reset_index()[["model", "test AUC", "AUC gain vs India Z''", "DeLong p"]].rename(
+                columns={"AUC gain vs India Z''": "gain vs India Z″"}), hide_index=True, width="stretch",
+                column_config={c: st.column_config.NumberColumn(format="%.3f") for c in ["test AUC", "gain vs India Z″", "DeLong p"]})
+            st.markdown("### Which signal carries it (all years, year dummies)")
+            st.dataframe(g5d.reset_index()[["variable", "odds ratio (per s.d. or dummy)", "p-value"]].iloc[4:], hide_index=True,
+                         width="stretch", column_config={"odds ratio (per s.d. or dummy)": st.column_config.NumberColumn("odds ratio", format="%.2f"),
+                                                         "p-value": st.column_config.NumberColumn(format="%.3f")})
+        panel("Reading it honestly", "Promoter pledging is the one governance signal that adds warning power: firms with over half "
+                                     "of promoter shares pledged become distressed about three times as often, and adding pledging lifts "
+                                     "the out-of-sample AUC by about 0.01 (and by 0.05 on the few insolvency cases). Early auditor changes "
+                                     "add nothing. The gain is small and is not significant when trained only on FY2013–15.")
+        with st.expander("Robustness"):
+            st.dataframe(g5e, width="stretch")

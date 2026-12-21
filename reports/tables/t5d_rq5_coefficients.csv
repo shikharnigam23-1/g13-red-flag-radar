@@ -1,0 +1,11 @@
+variable,coef,p-value,effect per 1 s.d. (or dummy),odds ratio (per s.d. or dummy)
+Working capital / TA,-1.1215,0.0,-0.2648,0.7674
+Retained earnings / TA,-0.6226,0.0,-0.3065,0.736
+EBIT / TA,-4.9757,0.0,-0.3862,0.6796
+Book equity / liabilities,-0.0072,0.0,-0.1736,0.8407
+Promoter shares pledged (%),1.3774,0.0,0.2227,1.2495
+Any promoter pledge,0.1138,0.2121,0.1138,1.1205
+Promoter holding (%),-0.4772,0.0019,-0.0877,0.916
+Change in promoter holding (pp),-0.1883,0.7673,-0.0069,0.9931
+Early auditor change,0.1397,0.1194,0.1397,1.1499
+Big Four auditor,-0.4769,0.0,-0.4769,0.6207
