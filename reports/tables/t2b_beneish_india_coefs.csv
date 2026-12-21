@@ -1,0 +1,9 @@
+,India coef,p-value,India coef per 1 s.d.,Ridge coef per 1 s.d.,Published weight
+DSRI receivables,0.219,0.35,0.137,0.0,0.92
+GMI gross margin,-0.151,0.253,-0.14,-0.001,0.528
+AQI asset quality,-0.021,0.949,-0.013,-0.0,0.404
+SGI sales growth,0.175,0.529,0.1,0.001,0.892
+DEPI depreciation,-0.265,0.471,-0.114,-0.0,0.115
+SGAI SG&A,-0.469,0.384,-0.179,-0.001,-0.172
+TATA accruals,1.267,0.619,0.141,0.001,4.679
+LVGI leverage,0.213,0.638,0.065,0.0,-0.327

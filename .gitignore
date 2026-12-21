@@ -1,0 +1,13 @@
+# CMIE Prowess data: licensed, never commit
+data/raw/
+data/processed/
+*.zip
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/

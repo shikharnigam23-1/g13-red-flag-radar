@@ -1,0 +1,9 @@
+,,"events, 1 yr before","events, 2 yr before","events, 3 yr before",flagged 1 yr before,flagged 2 yr before,flagged 3 yr before,"base flag rate, all firms","base flag rate, healthy firms"
+"Distress, healthy firms only (leak-free)",India model,38.0,746.0,677.0,0.263,0.2,0.151,0.193,0.082
+"Distress, healthy firms only (leak-free)",Altman distress zone,38.0,746.0,677.0,0.316,0.224,0.174,0.193,0.101
+"Distress, any firm (version 1, leaks)",India model,713.0,754.0,743.0,0.609,0.207,0.198,0.193,0.082
+"Distress, any firm (version 1, leaks)",Altman distress zone,713.0,754.0,743.0,0.471,0.229,0.206,0.193,0.101
+"IBBI insolvency, any firm",India model,148.0,178.0,204.0,0.689,0.612,0.515,0.193,0.082
+"IBBI insolvency, any firm",Altman distress zone,148.0,178.0,204.0,0.682,0.579,0.51,0.193,0.101
+"IBBI insolvency, healthy firms only",India model,48.0,73.0,102.0,0.125,0.178,0.147,0.193,0.082
+"IBBI insolvency, healthy firms only",Altman distress zone,48.0,73.0,102.0,0.146,0.26,0.206,0.193,0.101

@@ -1,0 +1,5 @@
+model,test rows,test events,test AUC,vs India Z'': p
+Original Z'',13367,709,0.6632,0.0
+India Z'' (4 ratios),13367,709,0.7227,
+Shumway-type (accounting + market),13367,709,0.7118,0.2135
+India Z'' + market,13367,709,0.7314,0.0501

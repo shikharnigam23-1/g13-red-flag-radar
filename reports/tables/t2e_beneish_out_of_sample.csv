@@ -1,0 +1,6 @@
+model,test cases,AUC,p vs original,grade-A cases,AUC grade-A only,p vs original (grade A)
+Original M,103,0.5526,,51,0.4959,
+India M (8 indices),103,0.5223,0.4203,51,0.4995,0.9433
+"India M, ridge",103,0.5047,0.2464,51,0.4974,0.9783
+"India M, 3 indices",103,0.5188,0.2401,51,0.4922,0.9206
+Accruals (TATA) only,103,0.538,0.6382,51,0.5263,0.4211

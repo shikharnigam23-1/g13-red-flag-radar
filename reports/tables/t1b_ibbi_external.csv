@@ -1,0 +1,3 @@
+sample,firm_years,CIRP events,Z'' AUC,label hit rate,label false alarm
+All firms,40736,475,0.796,0.676,0.205
+Healthy at t,29594,105,0.631,,

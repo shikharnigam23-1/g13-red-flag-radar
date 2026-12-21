@@ -1,0 +1,7 @@
+model,test rows,test events,test AUC,vs original Z'': p,vs India Z'': p
+India Z'' (4 ratios),20268,971,0.7114,0.0,
+India Z'' + size + industry,20268,971,0.699,0.0,0.0056
+EBIT/TA only,20268,971,0.682,0.0003,0.0024
+Zmijewski-type,20268,971,0.6654,0.0004,0.0
+Ohlson-type,20268,971,0.6498,0.0322,0.0
+Original Z'',20268,971,0.632,,0.0

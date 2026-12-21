@@ -1,0 +1,5 @@
+sample,firm_years,events,original AUC (test),India AUC (test),DeLong p,all-regimes break p,2008 break p
+Main sample,72826,3873,0.6254,0.7054,0.0,0.0,0.0003
+Excluding imputed interest,69678,3557,0.6329,0.7079,0.0,0.0,0.0
+Top 500 by market cap (March),11500,306,0.7714,0.8475,0.0037,0.0602,0.0211
+Version-1 working capital,72351,3834,0.6253,0.7124,0.0,0.0,0.0

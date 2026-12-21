@@ -1,0 +1,4 @@
+test regime,AUC: previous regime only,AUC: all earlier years,AUC: original Z'',DeLong p (previous vs all),trained on (previous),trained on (all)
+2008-15,0.7218,,0.6523,,previous regime only (FY2000–2005),all earlier years (FY2000–2005)
+2016-19,0.6994,0.7057,0.6327,0.0165,previous regime only (FY2008–2013),all earlier years (FY2000–2013)
+2020-25,0.7026,0.7013,0.6251,0.8291,previous regime only (FY2016–2017),all earlier years (FY2000–2017)

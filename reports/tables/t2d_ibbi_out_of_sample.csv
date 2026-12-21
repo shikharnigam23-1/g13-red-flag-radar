@@ -1,0 +1,11 @@
+sample,model,rows,CIRP events,AUC,original Z'' AUC,DeLong p vs original
+All firms,India Z'' (4 ratios),31987,448,0.7927,0.7969,0.3454
+All firms,EBIT/TA only,31987,448,0.7682,0.7969,0.0041
+All firms,Ohlson-type,31987,448,0.7839,0.7969,0.0274
+All firms,Zmijewski-type,31987,448,0.821,0.7969,0.0018
+All firms,India Z'' + size + industry,31987,448,0.7837,0.7969,0.0321
+Healthy at t,India Z'' (4 ratios),23490,104,0.6329,0.6413,0.6052
+Healthy at t,EBIT/TA only,23490,104,0.5643,0.6413,0.0072
+Healthy at t,Ohlson-type,23490,104,0.5943,0.6413,0.0078
+Healthy at t,Zmijewski-type,23490,104,0.6789,0.6413,0.0614
+Healthy at t,India Z'' + size + industry,23490,104,0.6201,0.6413,0.3382

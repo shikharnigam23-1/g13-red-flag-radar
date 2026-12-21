@@ -1,0 +1,15 @@
+{
+  "model": "India-weighted Altman Z'' logit, train FY2000-2015 (Notebook 1, RQ2)",
+  "coefficients": {
+    "const": -2.1886,
+    "x1": -1.0557,
+    "x2": -1.0077,
+    "x3": -4.0976,
+    "x4": -0.0153
+  },
+  "red_cut": 0.0772,
+  "amber_cut": 0.0386,
+  "altman_zone_share_train": 0.1535,
+  "firms": 7216,
+  "firm_years": 122376
+}

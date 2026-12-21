@@ -1,0 +1,25 @@
+,,Return gap (ann.),t (NW),CAPM alpha (ann.),t CAPM,4-factor alpha (ann.),t 4-factor
+Equal-weighted (base),Excl. India-model flags,0.0064,1.1344,0.009,1.682,0.014,2.7657
+Equal-weighted (base),Excl. Altman distress zone,0.0001,0.0121,0.0033,0.7545,0.0067,1.9016
+Equal-weighted (base),Long-short India (clean − flagged),0.0217,0.7976,0.0345,1.3422,0.0565,2.3297
+Equal-weighted (base),Long-short Altman (clean − zone),-0.0039,-0.1714,0.0115,0.5441,0.0271,1.5199
+Value-weighted,Excl. India-model flags,0.0005,0.1913,0.003,1.4154,0.0044,1.9245
+Value-weighted,Excl. Altman distress zone,0.0018,0.4899,0.0045,1.2369,0.0047,1.172
+Value-weighted,Long-short India (clean − flagged),0.0027,0.0783,0.0456,1.5263,0.0559,1.7887
+Value-weighted,Long-short Altman (clean − zone),0.0017,0.0509,0.0301,0.9605,0.024,0.6943
+Top 500 by market cap (EW),Excl. India-model flags,0.0042,1.2638,0.0074,2.3221,0.0082,2.7421
+Top 500 by market cap (EW),Excl. Altman distress zone,-0.0012,-0.3271,0.0026,0.7729,0.0031,1.0992
+Top 500 by market cap (EW),Long-short India (clean − flagged),0.034,1.1169,0.0658,2.2723,0.0736,2.6286
+Top 500 by market cap (EW),Long-short Altman (clean − zone),-0.0118,-0.4547,0.0155,0.636,0.02,0.9557
+Harsh delisting -50% (EW),Excl. India-model flags,0.0083,1.4739,0.0108,2.0231,0.0157,3.0603
+Harsh delisting -50% (EW),Excl. Altman distress zone,0.0016,0.3432,0.0047,1.0995,0.0082,2.2696
+Harsh delisting -50% (EW),Long-short India (clean − flagged),0.0309,1.1362,0.0434,1.689,0.0652,2.6509
+Harsh delisting -50% (EW),Long-short Altman (clean − zone),0.0035,0.1548,0.0188,0.8895,0.0343,1.8993
+Pre-IBC Oct 2004-Sep 2016 (EW),Excl. India-model flags,0.0102,1.2923,0.0128,1.6825,0.0203,2.9121
+Pre-IBC Oct 2004-Sep 2016 (EW),Excl. Altman distress zone,0.0001,0.0176,0.0034,0.5806,0.0082,1.7674
+Pre-IBC Oct 2004-Sep 2016 (EW),Long-short India (clean − flagged),0.0414,1.2341,0.053,1.6508,0.0835,2.8612
+Pre-IBC Oct 2004-Sep 2016 (EW),Long-short Altman (clean − zone),-0.0003,-0.0112,0.0146,0.5951,0.0335,1.7247
+Post-IBC Oct 2016-Dec 2025 (EW),Excl. India-model flags,0.0013,0.1744,0.004,0.5539,0.0041,0.5868
+Post-IBC Oct 2016-Dec 2025 (EW),Excl. Altman distress zone,-0.0,-0.0024,0.0029,0.4507,0.0035,0.5973
+Post-IBC Oct 2016-Dec 2025 (EW),Long-short India (clean − flagged),-0.0037,-0.0848,0.0124,0.3039,0.0124,0.2901
+Post-IBC Oct 2016-Dec 2025 (EW),Long-short Altman (clean − zone),-0.0086,-0.2171,0.0088,0.2396,0.0115,0.3227
