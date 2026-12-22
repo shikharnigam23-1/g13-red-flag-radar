@@ -86,3 +86,8 @@ Panel built from Prowess (7,320 firms, 126,181 firm-years); 57-case manipulation
 - Early auditor change defined as a new audit firm after less than 5 years with the previous one, because 5-year terms and mandatory rotation (from FY2018) make on-schedule changes routine (FY2018: 54% of firms changed auditor).
 - Missing pledge values with a valid promoter holding are read as 0 from FY2009 (Prowess reports only positive pledges from FY2016). Robustness: training on FY2013–15, where zeros are explicit.
 - `notebooks/03_rq5_governance.ipynb` (generator `make_nb03.py`), tables t5a–t5e, figure f5. Dashboard F7 tab and slide 10 updated.
+
+## 22 Dec 2026: dashboard and slide restyle (look only)
+- Dashboard moved from the terminal theme to a clean black frosted-glass theme matching the group's Scam Link Radar prototype: Inter font, blue accent, pill tabs (F1–F7 labels dropped), glass cards, radar in the Home hero, team cards. Dark only, with no white theme.
+- Slide deck recoloured to the same palette (blue headings, purple and green accents, rounded cards), and the end slide now shows the new dashboard screenshot.
+- No numbers, models or tables changed.
