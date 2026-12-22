@@ -91,3 +91,4 @@ Panel built from Prowess (7,320 firms, 126,181 firm-years); 57-case manipulation
 - Dashboard moved from the terminal theme to a clean black frosted-glass theme matching the group's Scam Link Radar prototype: Inter font, blue accent, pill tabs (F1–F7 labels dropped), glass cards, radar in the Home hero, team cards. Dark only, with no white theme.
 - Slide deck recoloured to the same palette (blue headings, purple and green accents, rounded cards), and the end slide now shows the new dashboard screenshot.
 - No numbers, models or tables changed.
+- Later on 22 Dec: the deck was restyled again to an "annual report" finance theme (white slides, navy serif titles, red only for red flags, navy title and end slides), and rebuilt in Canva from the same content (Canva design "Do Western red-flag models fit India?"). The wording, numbers and speaker notes are unchanged.
