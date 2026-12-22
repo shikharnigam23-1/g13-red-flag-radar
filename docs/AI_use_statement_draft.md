@@ -9,6 +9,7 @@
 2. *Code.* Writing and debugging the Python that builds the firm-year panel from CMIE Prowess (`build_panel_v3.py`, `build_monthly.py`) and the two analysis notebooks (logit models, DeLong tests, break tests, backtest, factor regressions).
 3. *Checking our own work.* A critical review of the first versions found five problems that we then fixed: a reporting break in working capital at FY2011, a leak in the lead-time table, a units mistake in reading one coefficient, over-strong claims in the backtest, and a distress label that needed an outside check (IBBI). The change log (`CHANGELOG.md`) records each fix and its effect.
 4. *Drafting.* First drafts of the interpretation text and slide wording, which we rewrote.
+5. *Slides.* Laying out the deck in PowerPoint and Canva. The cover picture (radar with towers) was made with Canva's AI image generator. It is decoration and shows no data.
 
 **What we did ourselves**
 - Chose the topic and the user (an equity investor / fund risk desk) and decided the scope.
