@@ -64,7 +64,7 @@ Each notebook takes under a minute on a laptop. To regenerate a notebook from it
 
 ## Dashboard tabs
 
-F1 Home · F2 Firm lookup · F3 Watchlist · F4 Model fit (RQ1–2) · F5 Regime shifts (RQ3) · F6 Investor backtest (RQ4) · F7 Governance (RQ5).
+Home · Firm lookup · Watchlist · Model fit (RQ1–2) · Regime shifts (RQ3) · Investor backtest (RQ4) · Governance (RQ5). Clean black frosted-glass theme (Inter font, blue accent), matching the Scam Link Radar prototype.
 Firm scores use the India-weighted Z″ logit from RQ2 (trained FY2000–15). The 7,216 firms with data in FY2000–2025 are in the lookup (107 more firms appear only in FY1999, Beneish's lag year).
 
 ## Data licence

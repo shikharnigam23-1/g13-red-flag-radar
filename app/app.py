@@ -21,70 +21,163 @@ TAB = ROOT / "reports/tables"
 # Team names shown on Home. Edit this list.
 TEAM = ["Shikhar Nigam", "Abhinav Karela", "Brij Bhushan Singh", "Sahil Bhagwat", "Kumar Jay", "Avi Agarwal", "Aniket Rai", "Rushik Chavda"]
 
-AMBER, CYAN, RED, GREEN, GREY, WHITE = "#ffb000", "#33d6ff", "#ff4040", "#33dd66", "#8a8a8a", "#e8e8e8"
+# Palette from the Scam Link Radar prototype (black frosted glass).
+BG, INK, MUTE, FAINT = "#000000", "#eef2ff", "#8d97b5", "#5b6585"
+BLUE, BLUE2, RED, GREEN, AMBER, PURPLE = "#0a84ff", "#2997ff", "#ff4d61", "#35e3a3", "#ffb547", "#bf5af2"
+CYAN, GREY, WHITE = BLUE2, MUTE, INK          # older names still used by the charts below
+EDGE, GLASS = "rgba(255,255,255,.11)", "rgba(255,255,255,.045)"
 BAND_COL = {"red": RED, "amber": AMBER, "green": GREEN, "": GREY}
-MONO = "'JetBrains Mono','IBM Plex Mono',Menlo,Consolas,monospace"
+SANS = "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif"
+MONO = "'JetBrains Mono',Menlo,Consolas,monospace"
 
 st.set_page_config(page_title="India Red-Flag Radar", page_icon="◉", layout="wide")
 
 # ---------------------------------------------------------------- style
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap');
-html, body, [class*="css"], .stApp, .stMarkdown, p, span, label, div, input, button, textarea {{
-  font-family: {MONO} !important; }}
-.stApp {{ background: #000; color: {WHITE}; }}
-header[data-testid="stHeader"] {{ background: #000; }}
-.block-container {{ padding-top: 3.2rem; padding-bottom: 2rem; max-width: 1500px; }}
-h1, h2, h3, h4 {{ color: {AMBER} !important; font-family: {MONO} !important; letter-spacing: .02em; }}
-h1 {{ font-size: 1.5rem !important; }} h2 {{ font-size: 1.15rem !important; }} h3 {{ font-size: 1rem !important; }}
-a {{ color: {CYAN} !important; }}
-.topbar {{ display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid {AMBER};
-  padding:.2rem 0 .45rem 0; margin-bottom:.6rem; font-size:.8rem; color:{GREY}; flex-wrap:wrap; gap:.4rem; }}
-.topbar .brand {{ color:{AMBER}; font-weight:800; font-size:1.05rem; letter-spacing:.08em; }}
-.topbar .live {{ color:{GREEN}; }}
-.stTabs [data-baseweb="tab-list"] {{ gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #333; }}
-.stTabs [data-baseweb="tab"] {{ background:#111; border:1px solid #333; border-bottom:none; color:{CYAN};
-  padding: 4px 12px; height: auto; border-radius: 0; font-size:.8rem; }}
-.stTabs [aria-selected="true"] {{ background:{AMBER} !important; color:#000 !important; font-weight:800; }}
-.stTabs [data-baseweb="tab-highlight"] {{ background: {AMBER}; }}
-.panel {{ border:1px solid #333; background:#0a0a0a; padding:.6rem .8rem; margin-bottom:.6rem; }}
-.panel-title {{ color:{AMBER}; font-size:.75rem; letter-spacing:.1em; border-bottom:1px solid #222;
-  margin-bottom:.4rem; padding-bottom:.2rem; text-transform:uppercase; }}
-.kpi {{ border:1px solid #333; border-left:3px solid {AMBER}; background:#0a0a0a; padding:.55rem .7rem; height:100%; }}
-.kpi .lab {{ color:{GREY}; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; }}
-.kpi .val {{ color:{AMBER}; font-size:1.6rem; font-weight:800; line-height:1.2; }}
-.kpi .sub {{ color:{CYAN}; font-size:.72rem; }}
-.note {{ color:{GREY}; font-size:.75rem; }}
-.cy {{ color:{CYAN}; }} .am {{ color:{AMBER}; }} .rd {{ color:{RED}; }} .gr {{ color:{GREEN}; }}
-.chip {{ display:inline-block; padding:0 .4rem; border:1px solid; font-size:.72rem; margin-right:.3rem; }}
-[data-testid="stDataFrame"] {{ border:1px solid #333; }}
-.stSelectbox label, .stMultiSelect label, .stSlider label, .stCheckbox label, .stRadio label {{ color:{CYAN} !important; font-size:.75rem !important; }}
-.stDownloadButton button, .stButton button {{ background:#111; color:{AMBER}; border:1px solid {AMBER}; border-radius:0; }}
-.stDownloadButton button:hover, .stButton button:hover {{ background:{AMBER}; color:#000; }}
-.stDownloadButton button:focus-visible, .stButton button:focus-visible, .stTabs [data-baseweb="tab"]:focus-visible
-  {{ outline:2px solid {CYAN}; outline-offset:2px; }}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+html, body, .stApp, .stMarkdown, p, label, input, button, textarea, li {{
+  font-family: {SANS} !important; -webkit-font-smoothing: antialiased; letter-spacing: -.011em; }}
+.stApp {{ background: {BG}; color: {INK}; }}
+.stApp:before {{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(900px 600px at 78% -10%, rgba(47,107,255,.30), transparent 65%),
+              radial-gradient(700px 500px at 10% 105%, rgba(255,77,97,.14), transparent 65%),
+              radial-gradient(600px 500px at 50% 60%, rgba(53,227,163,.08), transparent 70%); }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+.block-container {{ padding-top: 3rem; padding-bottom: 3rem; max-width: 1440px; position: relative; z-index: 1; }}
+h1, h2, h3, h4 {{ color: {INK} !important; font-family: {SANS} !important; letter-spacing: -.03em; font-weight: 700 !important; }}
+h2 {{ font-size: 1.75rem !important; }} h3 {{ font-size: 1.05rem !important; font-weight: 600 !important; letter-spacing: -.02em; }}
+a {{ color: {BLUE2} !important; }}
+.mono {{ font-family: {MONO} !important; font-size: .8rem; }}
+
+/* top bar */
+.topbar {{ display:flex; justify-content:space-between; align-items:center; gap:.8rem; flex-wrap:wrap;
+  padding: .9rem 1.1rem; margin-bottom: 1rem; border-radius: 20px; background: {GLASS}; border: 1px solid {EDGE};
+  backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 20px 60px rgba(0,0,0,.6); }}
+.brand {{ display:flex; align-items:center; gap:.7rem; }}
+.brand b {{ font-weight:700; font-size:1rem; letter-spacing:-.01em; }}
+.brand small {{ display:block; color:{MUTE}; font-size:.72rem; font-weight:600; margin-top:2px; }}
+.mini-radar {{ width:34px; height:34px; border-radius:50%; flex:none; position:relative; border:1px solid rgba(255,255,255,.22);
+  background: repeating-radial-gradient(circle, transparent 0 6px, {EDGE} 6px 7px); overflow:hidden; }}
+.mini-radar:after {{ content:""; position:absolute; inset:0; border-radius:50%;
+  background: conic-gradient(from 0deg, rgba(89,163,255,.55), transparent 30%); animation: spin 3s linear infinite; }}
+.status {{ display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.075);
+  border:1px solid {EDGE}; font-size:.78rem; font-weight:700; color:{MUTE}; }}
+.status:before {{ content:""; width:8px; height:8px; border-radius:50%; background:{GREEN}; animation: ping 2s infinite; }}
+.status b {{ color:{INK}; }}
+@keyframes spin {{ to {{ transform: rotate(360deg); }} }}
+@keyframes ping {{ 0% {{ box-shadow:0 0 0 0 rgba(53,227,163,.7); }} 80%,100% {{ box-shadow:0 0 0 9px transparent; }} }}
+
+/* tabs as pills */
+.stTabs [role="tablist"] {{ gap:6px; flex-wrap:wrap; border:none; padding:5px; border-radius:999px;
+  background:{GLASS}; border:1px solid {EDGE}; width:fit-content; max-width:100%; }}
+.stTabs [role="tab"] {{ background:none; border:none; color:{MUTE}; padding:8px 16px; height:auto;
+  border-radius:999px; font-size:.84rem; font-weight:700; transition: background .3s, color .3s; }}
+.stTabs [role="tab"]:hover {{ color:{INK}; }}
+.stTabs [role="tab"][aria-selected="true"] {{ background:{BLUE} !important; color:#fff !important; box-shadow:0 6px 18px rgba(47,107,255,.45); }}
+.stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {{ display:none !important; }}
+[data-testid="stAppDeployButton"] {{ display:none; }}
+@media (max-width: 760px) {{
+  .stTabs [role="tablist"] {{ flex-wrap:nowrap; overflow-x:auto; border-radius:18px; width:100%; scrollbar-width:none; }}
+  .stTabs [role="tab"] {{ flex:none; padding:7px 13px; }}
+  .status {{ border-radius:14px; }}
+  .st-key-hero {{ padding: 1.1rem 1rem; }}
+}}
+.stTabs [role="tab"] p {{ font-size:.84rem !important; font-weight:700 !important; }}
+.stTabs [role="tabpanel"] {{ padding-top: 1.2rem; }}
+
+/* glass cards */
+.card, .panel, .kpi {{ position:relative; border-radius:20px; background: linear-gradient(155deg, rgba(255,255,255,.07), rgba(255,255,255,.02) 55%);
+  border:1px solid {EDGE}; backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  animation: enter .9s cubic-bezier(.16,1,.3,1) both; }}
+.panel {{ padding: .9rem 1.1rem; margin-bottom: .75rem; font-size:.9rem; line-height:1.55; }}
+.panel-title {{ font-weight:700; font-size:.9rem; letter-spacing:-.01em; margin-bottom:.3rem; color:{INK}; }}
+.panel-title .tag {{ display:inline-block; margin-right:.45rem; padding:2px 9px; border-radius:999px; font-size:.7rem; font-weight:800;
+  background: rgba(10,132,255,.16); color:{BLUE2}; }}
+.kpi {{ padding: 1rem 1.15rem; height:100%; transition: transform .5s cubic-bezier(.16,1,.3,1); }}
+.kpi:hover {{ transform: translateY(-3px); }}
+.kpi .lab {{ color:{MUTE}; font-size:.75rem; font-weight:600; margin-bottom:.25rem; }}
+.kpi .val {{ color:{INK}; font-size:1.75rem; font-weight:700; line-height:1.15; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }}
+.kpi .sub {{ color:{FAINT}; font-size:.74rem; font-weight:600; margin-top:.2rem; }}
+.kpi .ic {{ position:absolute; right:1rem; top:1rem; width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+  color:#fff; font-size:16px; background:{BLUE}; box-shadow:0 8px 20px rgba(47,107,255,.35); }}
+.kpi .ic.r {{ background:{RED}; box-shadow:0 8px 20px rgba(255,77,97,.35); }}
+.kpi .ic.g {{ background:{GREEN}; box-shadow:0 8px 20px rgba(53,227,163,.3); }}
+.kpi .ic.a {{ background:{AMBER}; box-shadow:0 8px 20px rgba(255,181,71,.3); }}
+@keyframes enter {{ from {{ opacity:0; transform: translateY(22px) scale(.985); filter: blur(6px); }} to {{ opacity:1; transform:none; filter:none; }} }}
+
+/* hero */
+.st-key-hero {{ border-radius:22px; padding: 1.6rem 1.8rem 1.2rem; margin-bottom: .4rem;
+  background: linear-gradient(155deg, rgba(255,255,255,.07), rgba(255,255,255,.02) 55%); border:1px solid {EDGE};
+  backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 20px 60px rgba(0,0,0,.55); animation: enter .9s cubic-bezier(.16,1,.3,1) both; }}
+.hero {{ padding: .4rem .2rem; }}
+.hero h1 a, .hero h1 span[data-testid="stHeaderActionElements"] {{ display:none !important; }}
+.hero h1 {{ font-size: clamp(2rem, 4vw, 3.4rem) !important; line-height:1.04 !important; letter-spacing:-.045em; margin:0; padding:0; }}
+.hero h1 .l2 {{ display:block; background: linear-gradient(90deg, {INK} 0%, {BLUE2} 40%, {PURPLE} 60%, {INK} 100%);
+  background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation: sheen 9s linear infinite; }}
+@keyframes sheen {{ from {{ background-position:100% 0; }} to {{ background-position:-150% 0; }} }}
+.hero p {{ color:{MUTE}; font-size:1.02rem; max-width:56ch; margin:1.1rem 0 0 !important; line-height:1.6; }}
+.chips {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:1rem; }}
+.chip {{ display:inline-block; padding:5px 12px; border-radius:999px; border:1px solid {EDGE}; background:rgba(255,255,255,.075);
+  font-size:.74rem; font-weight:700; color:{MUTE}; }}
+
+/* team */
+.members {{ display:grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }}
+.member {{ display:flex; align-items:center; gap:.7rem; padding:.75rem .85rem; border-radius:16px; background:{GLASS}; border:1px solid {EDGE}; }}
+.av {{ width:38px; height:38px; border-radius:13px; flex:none; display:grid; place-items:center; font-weight:700; font-size:.85rem; color:#fff;
+  background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: 0 8px 22px -6px var(--c1); }}
+.member .nm {{ font-weight:700; font-size:.86rem; }}
+@media (max-width: 1000px) {{ .members {{ grid-template-columns: repeat(2, 1fr); }} }}
+
+.note {{ color:{MUTE}; font-size:.8rem; line-height:1.55; }}
+.cy {{ color:{BLUE2}; font-weight:700; }} .am {{ color:{AMBER}; }} .rd {{ color:{RED}; }} .gr {{ color:{GREEN}; }}
+.pill {{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:.74rem; font-weight:800; }}
+
+/* widgets */
+[data-testid="stDataFrame"], [data-testid="stPlotlyChart"], [data-testid="stExpander"] details {{ border-radius:16px; overflow:hidden; }}
+[data-testid="stDataFrame"] {{ border:1px solid {EDGE}; }}
+[data-testid="stPlotlyChart"] {{ background:{GLASS}; border:1px solid {EDGE}; padding:.4rem .5rem; }}
+[data-testid="stExpander"] details {{ background:{GLASS}; border:1px solid {EDGE} !important; }}
+.stSelectbox label, .stMultiSelect label, .stSlider label, .stCheckbox label, .stRadio label, .stTextInput label
+  {{ color:{MUTE} !important; font-size:.78rem !important; font-weight:600 !important; }}
+[data-baseweb="select"] > div, .stTextInput input {{ border-radius:14px !important; background:rgba(0,0,0,.55) !important; border-color: rgba(255,255,255,.22) !important; }}
+[data-baseweb="tag"] {{ border-radius:999px !important; }}
+.stDownloadButton button, .stButton button {{ background:{BLUE}; color:#fff; border:none; border-radius:999px; font-weight:800;
+  padding:.45rem 1.3rem; box-shadow:0 10px 26px rgba(47,107,255,.4); }}
+.stDownloadButton button:hover, .stButton button:hover {{ filter:brightness(1.08); color:#fff; }}
+:focus-visible {{ outline:2px solid {BLUE2} !important; outline-offset:2px; }}
+@media (prefers-reduced-motion: reduce) {{ *, *:before, *:after {{ animation:none !important; transition:none !important; }} }}
 </style>
 """, unsafe_allow_html=True)
 
 
 def panel(title, body_html):
-    st.markdown(f'<div class="panel"><div class="panel-title">{title}</div>{body_html}</div>', unsafe_allow_html=True)
+    tag, _, rest = title.partition(" · ")
+    head = f'<span class="tag">{tag}</span>{rest}' if rest else title
+    st.markdown(f'<div class="panel"><div class="panel-title">{head}</div>{body_html}</div>', unsafe_allow_html=True)
 
 
-def kpi(col, label, value, sub):
-    col.markdown(f'<div class="kpi"><div class="lab">{label}</div><div class="val">{value}</div>'
+def kpi(col, label, value, sub, icon="", tone=""):
+    ic = f'<div class="ic {tone}">{icon}</div>' if icon else ""
+    col.markdown(f'<div class="kpi">{ic}<div class="lab">{label}</div><div class="val">{value}</div>'
                  f'<div class="sub">{sub}</div></div>', unsafe_allow_html=True)
 
 
 def layout(fig, h=360, title=None):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="#0a0a0a", plot_bgcolor="#0a0a0a", height=h,
-                      font=dict(family=MONO, size=11, color=WHITE), margin=dict(l=50, r=20, t=40 if title else 15, b=80),
-                      title=dict(text=title, font=dict(color=AMBER, size=13)) if title else None,
-                      legend=dict(orientation="h", y=-0.28, yanchor="top", font=dict(size=10)), hoverlabel=dict(font_family=MONO))
-    fig.update_xaxes(gridcolor="#222", zerolinecolor="#333", linecolor="#444")
-    fig.update_yaxes(gridcolor="#222", zerolinecolor="#333", linecolor="#444")
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", height=h,
+                      font=dict(family=SANS, size=12, color=INK), margin=dict(l=50, r=20, t=46 if title else 15, b=80),
+                      title=dict(text=title, font=dict(color=INK, size=15, family=SANS), x=0.01) if title else None,
+                      legend=dict(orientation="h", y=-0.28, yanchor="top", font=dict(size=11, color=MUTE)),
+                      hoverlabel=dict(font_family=SANS, bgcolor="#11141c", bordercolor=EDGE))
+    fig.update_xaxes(gridcolor="rgba(255,255,255,.06)", zerolinecolor=EDGE, linecolor=EDGE, tickfont=dict(color=MUTE))
+    fig.update_yaxes(gridcolor="rgba(255,255,255,.06)", zerolinecolor=EDGE, linecolor=EDGE, tickfont=dict(color=MUTE))
     return fig
+
+
+def band_pill(b):
+    col = BAND_COL.get(b, GREY)
+    return (f'<span class="pill" style="color:{col};'
+            f'background:color-mix(in srgb,{col} 16%,transparent)">{(b or "no score").capitalize()}</span>')
 
 
 def pct(x, d=1):
@@ -152,13 +245,13 @@ t0 = table("t0_sample.csv")
 
 # ---------------------------------------------------------------- top bar
 n_red_latest = int((latest.india_band == "red").sum())
-st.markdown(f"""<div class="topbar"><span class="brand">◉ INDIA RED-FLAG RADAR</span>
-<span>G13 · FINANCIAL ANALYTICS · IIM BODH GAYA</span>
-<span>{S.co_code.nunique():,} FIRMS · FY2000–{LATEST_FY} · <span class="live">● {n_red_latest:,} RED FLAGS ON LATEST DATA</span></span></div>""",
+st.markdown(f"""<div class="topbar"><div class="brand"><div class="mini-radar"></div><div><b>India Red-Flag Radar</b>
+<small>Group 13 · Financial Analytics · IIM Bodh Gaya</small></div></div>
+<div class="status"><span>{S.co_code.nunique():,} firms · FY2000–{LATEST_FY} · <b>{n_red_latest:,} red flags</b> on latest data</span></div></div>""",
             unsafe_allow_html=True)
 
-tabs = st.tabs(["F1 HOME", "F2 FIRM LOOKUP", "F3 WATCHLIST", "F4 MODEL FIT · RQ1–2",
-                "F5 REGIME SHIFTS · RQ3", "F6 INVESTOR BACKTEST · RQ4", "F7 GOVERNANCE · RQ5"])
+tabs = st.tabs(["◎ Home", "⌕ Firm lookup", "⚑ Watchlist", "▥ Model fit · RQ1–2",
+                "↯ Regime shifts · RQ3", "₹ Investor backtest · RQ4", "⛨ Governance · RQ5"])
 
 
 # ---------------------------------------------------------------- radar
@@ -181,68 +274,80 @@ def radar_html(df, size=420):
         name = str(row.company).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
         blips.append(f'<circle class="b" cx="{x:.1f}" cy="{y:.1f}" r="2.6" style="animation-delay:{delay:.2f}s">'
                      f'<title>{name} · risk {row.p_india:.1%}</title></circle>')
-    rings = "".join(f'<circle cx="{size/2}" cy="{size/2}" r="{r_out*k:.1f}" class="ring"/>' for k in (0.25, 0.5, 0.75, 1))
+    rings = "".join(f'<circle cx="{size/2}" cy="{size/2}" r="{r_out*k:.1f}" class="ring"/>' for k in (0.25, 0.5, 0.75))
     return f"""
-<div style="display:flex;justify-content:center;background:#000">
+<html><body style="margin:0;background:transparent">
+<div style="display:flex;justify-content:center">
 <svg viewBox="0 0 {size} {size}" width="100%" style="max-width:{size}px" role="img"
      aria-label="Radar of {len(df)} red-flagged firms">
 <style>
- .ring{{fill:none;stroke:#1f5f2f;stroke-width:1}} .ax{{stroke:#1f5f2f;stroke-width:1}}
- .b{{fill:{RED};opacity:.25;animation:ping 4s linear infinite}}
- @keyframes ping{{0%{{opacity:1;r:4}}12%{{opacity:.85;r:3}}100%{{opacity:.18;r:2.4}}}}
+ .ring{{fill:none;stroke:rgba(255,255,255,.11);stroke-width:1}} .ax{{stroke:rgba(255,255,255,.09);stroke-width:1}}
+ .edge{{fill:rgba(255,255,255,.025);stroke:rgba(255,255,255,.22);stroke-width:1}}
+ .b{{fill:{RED};opacity:.3;animation:ping 4s linear infinite;filter:drop-shadow(0 0 3px rgba(255,77,97,.8))}}
+ @keyframes ping{{0%{{opacity:1;r:4.2}}12%{{opacity:.9;r:3.2}}100%{{opacity:.22;r:2.4}}}}
  .sweep{{transform-origin:{size/2}px {size/2}px;animation:spin 4s linear infinite}}
  @keyframes spin{{from{{transform:rotate(0deg)}}to{{transform:rotate(360deg)}}}}
  @media (prefers-reduced-motion: reduce){{.sweep,.b{{animation:none}} .b{{opacity:.9}}}}
- text{{font-family:{MONO};font-size:10px;fill:#4a9}}
+ text{{font-family:Inter,system-ui,sans-serif;font-size:10px;font-weight:700;fill:{MUTE}}}
 </style>
 <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#33dd66" stop-opacity="0"/><stop offset="1" stop-color="#33dd66" stop-opacity=".45"/></linearGradient></defs>
-<circle cx="{size/2}" cy="{size/2}" r="{r_out}" fill="#001405"/>
+<stop offset="0" stop-color="#59a3ff" stop-opacity="0"/><stop offset="1" stop-color="#59a3ff" stop-opacity=".5"/></linearGradient></defs>
+<circle cx="{size/2}" cy="{size/2}" r="{r_out}" class="edge"/>
 {rings}
 <line class="ax" x1="{size/2}" y1="14" x2="{size/2}" y2="{size-14}"/><line class="ax" x1="14" y1="{size/2}" x2="{size-14}" y2="{size/2}"/>
 <g class="sweep"><path d="M{size/2},{size/2} L{size/2 + r_out},{size/2} A{r_out},{r_out} 0 0,0 {size/2 + r_out*math.cos(math.radians(-40)):.1f},{size/2 + r_out*math.sin(math.radians(-40)):.1f} Z" fill="url(#g)"/></g>
 {''.join(blips)}
-<text x="{size/2+4}" y="{size/2-4}">HIGHEST RISK</text>
-</svg></div>"""
+<text x="{size/2+5}" y="{size/2-5}">Highest risk</text>
+</svg></div></body></html>"""
 
 
 # ================================================================ F1 HOME
 with tabs[0]:
-    st.markdown("## Do Western red-flag models fit India?")
-    st.markdown('<span class="note">Testing, re-estimating and tracking the stability of Altman Z″ and Beneish M '
-                'across India\'s regulatory regimes, 2000–2025 · CMIE Prowess, listed non-financial firms</span>',
-                unsafe_allow_html=True)
+    with st.container(key="hero"):
+        hl, hr = st.columns([1.35, 1], vertical_alignment="center")
+        with hl:
+            st.markdown('<div class="hero"><h1>Do Western red-flag models<span class="l2">fit India?</span></h1>'
+                        '<p>We test, re-estimate and track the stability of Altman Z″ and Beneish M across India\'s regulatory '
+                        'regimes, 2000–2025, on every listed non-financial firm in CMIE Prowess.</p>'
+                        '<div class="chips"><span class="chip">Financial Analytics</span><span class="chip">IIM Bodh Gaya</span>'
+                        '<span class="chip">Prof. Amrit Panda</span><span class="chip">Five research questions</span></div></div>',
+                        unsafe_allow_html=True)
+        with hr:
+            st.iframe(radar_html(latest[latest.india_band == "red"], size=380), height=395)
+            st.markdown(f'<div class="note" style="text-align:center">Distress radar: each blip is a firm in the India model\'s '
+                        f'red zone on its latest accounts (FY{LATEST_FY - 1}–{LATEST_FY}). Closer to the centre = higher risk; '
+                        f'direction groups firms by industry. Hover a blip for the name.</div>', unsafe_allow_html=True)
     c = st.columns(4)
     india = t2.set_index("model").loc["India Z'' (4 ratios)", "test AUC"] if t2 is not None else np.nan
     orig = t2.set_index("model").loc["Original Z''", "test AUC"] if t2 is not None else np.nan
     a4 = r1.loc["Excl. India-model flags", "4-factor alpha (ann.)"] if r1 is not None else np.nan
     ta4 = r1.loc["Excl. India-model flags", "t 4-factor"] if r1 is not None else np.nan
-    kpi(c[0], "Firms covered", f"{S.co_code.nunique():,}", f"{len(S):,} firm-years, FY2000–{LATEST_FY}")
-    kpi(c[1], "India Z″ out-of-sample AUC", num(india), f"vs {num(orig)} for original Z″ · FY2018–23")
-    kpi(c[2], "Alpha from avoiding flags", f"+{a4*100:.1f}%/yr", f"four-factor, t = {ta4:.1f}; gone after 2016")
+    kpi(c[0], "Firms covered", f"{S.co_code.nunique():,}", f"{len(S):,} firm-years, FY2000–{LATEST_FY}", "▤")
+    kpi(c[1], "India Z″ out-of-sample AUC", num(india), f"vs {num(orig)} for original Z″ · FY2018–23", "✓", "g")
+    kpi(c[2], "Alpha from avoiding flags", f"+{a4*100:.1f}%/yr", f"four-factor, t = {ta4:.1f}; gone after 2016", "₹", "a")
     kpi(c[3], f"Red flags, FY{LATEST_FY}", f"{n_red_latest:,}",
-        f"of {latest.p_india.notna().sum():,} firms with latest data")
+        f"of {latest.p_india.notna().sum():,} firms with latest data", "!", "r")
 
-    left, right = st.columns([1.05, 1])
-    with left:
-        st.markdown("### Distress radar")
-        st.iframe(radar_html(latest[latest.india_band == "red"]), height=440)
-        st.markdown(f'<span class="note">Each blip is a firm in the India model\'s red zone on its latest accounts '
-                    f'(FY{LATEST_FY - 1}–{LATEST_FY}). Closer to the centre = higher risk. Direction groups firms '
-                    f'by industry. Hover a blip for the name.</span>', unsafe_allow_html=True)
-    with right:
-        st.markdown("### Answers in one line")
-        panel("RQ1 · Fit", "Original Z″ is a weak early warning for firms that look healthy (AUC 0.64); "
-                           "Beneish M is close to a coin toss (0.56).")
-        panel("RQ2 · Recalibrate", "Indian weights lift Z″ from 0.63 to 0.71 out of sample and beat standard "
-                                   "benchmarks. They do not improve insolvency prediction; Beneish can't be fixed by re-weighting.")
-        panel("RQ3 · Stability", "Weights shift: a real break at the 2008 GFC and a post-2016 shift that is not Ind AS. "
-                                 "But the drift barely changes prediction accuracy.")
-        panel("RQ4 · Use", "Avoiding India-flagged firms earns a four-factor alpha of +1.4% a year (t 2.8, Holm p 0.02). "
-                           "The raw gain is small (+0.6%, t 1.1), and the alpha is weak value-weighted and gone after IBC.")
-        panel("RQ5 · Governance", "Promoter pledging adds a little warning power (AUC 0.694 to 0.704 out of sample, p 0.004); "
-                                  "early auditor changes add nothing.")
-        panel("Team · Group 13", " · ".join(TEAM))
+    st.markdown("### Answers in one line")
+    ans = [("RQ1 · Fit", "Original Z″ is a weak early warning for firms that look healthy (AUC 0.64); "
+                         "Beneish M is close to a coin toss (0.56)."),
+           ("RQ2 · Recalibrate", "Indian weights lift Z″ from 0.63 to 0.71 out of sample and beat standard "
+                                 "benchmarks. They do not improve insolvency prediction; Beneish can't be fixed by re-weighting."),
+           ("RQ3 · Stability", "Weights shift: a real break at the 2008 GFC and a post-2016 shift that is not Ind AS. "
+                               "But the drift barely changes prediction accuracy."),
+           ("RQ4 · Use", "Avoiding India-flagged firms earns a four-factor alpha of +1.4% a year (t 2.8, Holm p 0.02). "
+                         "The raw gain is small (+0.6%, t 1.1), and the alpha is weak value-weighted and gone after IBC."),
+           ("RQ5 · Governance", "Promoter pledging adds a little warning power (AUC 0.694 to 0.704 out of sample, p 0.004); "
+                                "early auditor changes add nothing.")]
+    cols = st.columns(2)
+    for i, (t, body) in enumerate(ans):
+        with cols[i % 2]:
+            panel(t, body)
+    st.markdown("### Team · Group 13")
+    pal = [("#0a84ff","#5e5ce6"),("#ff4d61","#ff8a5c"),("#35e3a3","#0a84ff"),("#ffb547","#ff4d61"),("#bf5af2","#0a84ff"),("#2997ff","#35e3a3"),("#ff8a5c","#bf5af2"),("#5e5ce6","#35e3a3")]
+    cards = "".join(f'<div class="member"><div class="av" style="--c1:{pal[i % 8][0]};--c2:{pal[i % 8][1]}">'
+                    f'{"".join(w[0] for w in n.split()[:2]).upper()}</div><div class="nm">{n}</div></div>' for i, n in enumerate(TEAM))
+    st.markdown(f'<div class="members">{cards}</div>', unsafe_allow_html=True)
 
 
 # ================================================================ F2 FIRM LOOKUP
@@ -260,11 +365,11 @@ with tabs[1]:
     c = st.columns(4)
     kpi(c[0], "Industry", f'<span style="font-size:.95rem">{row.industry}</span>', f"FY{row['first']}–{row['last']}")
     kpi(c[1], f"India risk, FY{int(last.fy)}", pct(last.p_india),
-        f'<span style="color:{BAND_COL[last.india_band]}">{last.india_band.upper() or "NO SCORE"}</span> · red line {RED_CUT:.1%}')
+        f'{band_pill(last.india_band)} · red line {RED_CUT:.1%}')
     kpi(c[2], f"Altman Z″, FY{int(last.fy)}", num(last.z2),
-        f'<span style="color:{BAND_COL[last.z_band]}">{last.z_band.upper() or "NO SCORE"}</span> · distress < 1.10')
+        f'{band_pill(last.z_band)} · distress < 1.10')
     kpi(c[3], f"Beneish M, FY{int(last.fy)}", num(last.m_score),
-        f'<span style="color:{BAND_COL[last.m_band]}">{last.m_band.upper() or "NO SCORE"}</span> · flag > −1.78')
+        f'{band_pill(last.m_band)} · flag > −1.78')
 
     st.markdown("### Early-warning timeline")
     fig = go.Figure()
@@ -448,7 +553,7 @@ with tabs[4]:
         st.plotly_chart(layout(fig, 380, "Rolling 5-year weights"), width="stretch")
     with b:
         piv = t3a.pivot(index="ratio", columns="regime", values="coef_per_sd")
-        fig = go.Figure(go.Heatmap(z=piv.values, x=piv.columns, y=piv.index, colorscale=[[0, RED], [0.5, "#331100"], [1, "#000"]],
+        fig = go.Figure(go.Heatmap(z=piv.values, x=piv.columns, y=piv.index, colorscale=[[0, RED], [0.5, "#4a1a2a"], [1, "#0b0d14"]],
                                    zmin=-0.55, zmax=0, text=np.round(piv.values, 2), texttemplate="%{text}",
                                    hovertemplate="%{y} · %{x}: %{z:.2f} per s.d.<extra></extra>", showscale=False))
         fig.update_xaxes(type="category"); fig.update_yaxes(type="category")
@@ -532,7 +637,7 @@ with tabs[6]:
                                table("t5c_rq5_ibbi.csv", index_col=0), table("t5d_rq5_coefficients.csv", index_col=0),
                                table("t5e_rq5_robustness.csv", index_col=0))
     if g5b is None:
-        panel("Status", '<span class="am" style="font-size:1.3rem;font-weight:800">COMING SOON</span>')
+        panel("Status", '<span class="am" style="font-size:1.3rem;font-weight:800">Coming soon</span>')
     else:
         base, plg, allg = (g5b.loc["India Z'' (4 ratios)", "test AUC"], g5b.loc["+ pledge", "test AUC"],
                            g5b.loc["+ all governance", "test AUC"])
