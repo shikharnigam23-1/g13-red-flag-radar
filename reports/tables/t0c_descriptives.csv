@@ -1,0 +1,5 @@
+ratio,mean stayed healthy,median stayed healthy,mean became distressed,median became distressed,s.d.,p1,p99
+Working capital / total assets,0.17,0.134,0.113,0.074,0.229,-0.354,0.896
+Retained earnings / total assets,0.183,0.188,-0.087,0.058,0.402,-2.332,0.832
+EBIT / total assets,0.101,0.087,0.071,0.053,0.083,-0.053,0.462
+Book equity / total liabilities,5.274,0.857,3.819,0.622,18.804,0.048,150.867
